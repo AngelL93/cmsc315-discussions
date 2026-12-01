@@ -28,7 +28,26 @@ def bubble_sort(lst):
     - Add meaningful comments.
 
     """
-    pass
+    # Create a copy of the original list
+    numbers = lst.copy()
+
+    # Loop through the list
+    for i in range(len(numbers)):
+        swapped = False
+
+        # Compare adjacent values
+        for j in range(len(numbers) - i - 1):
+
+            # Swap values if they are out of order
+            if numbers[j] > numbers[j + 1]:
+                numbers[j], numbers[j + 1] = numbers[j + 1], numbers[j]
+                swapped = True
+
+        # Stop if the list is already sorted
+        if not swapped:
+            break
+
+    return numbers
 
 
 def merge_sort(lst):
@@ -45,7 +64,20 @@ def merge_sort(lst):
     - Add meaningful comments.
 
     """
-    pass
+
+    # Return the list if it has one or no element
+    if len(lst) <= 1:
+        return lst.copy()
+
+    # Find the middle of the list
+    mid = len(lst) // 2
+
+    # Divide and sort both halves
+    left = merge_sort(lst[:mid])
+    right = merge_sort(lst[:mid])
+
+    # Merge the sorted halves
+    return merge(left, right)
 
 
 def merge(left, right):
@@ -60,7 +92,29 @@ def merge(left, right):
     - Return the merged sorted list.
     - Add meaningful comments.
     """
-    pass
+    # Create an empty list for the sorted values
+    result = []
+
+    # Starting indexes both list
+    i = 0
+    j = 0
+
+    # Compare values from both lists
+    while i < len(left) and j < len(right):
+
+        if left[i] <= right[j]:
+            result.append(left[i])
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+
+    # Add any remaining values
+    result.extend(left[i:])
+    result.extend(right[j:])
+
+    # Return the merged list
+    return result
 
 
 def main():
@@ -80,6 +134,14 @@ def main():
     print("\n=== DATASET #1 ===")
     print("TODO: Create an unsorted dataset and test both sorting algorithms.")
 
+    # create an unsorted list
+    dataset1 = [45,12,78,23,9,56,31]
+
+    # Display original and sorted lists
+    print("Original List:", dataset1)
+    print("Bubble Sort:", bubble_sort(dataset1))
+    print("Merge Sort:", merge_sort(dataset1))
+
     # ===============================
     # TODO (Student): DATASET #2
     # ===============================
@@ -92,6 +154,16 @@ def main():
 
     print("\n=== DATASET #2 ===")
     print("TODO: Create a second dataset and compare sorting results.")
+
+    dataset2 = [90,15,42,67,8,33,21]
+
+    # Display original and sorted lists
+    print("Original List:", dataset2)
+    print("Bubble Sort:", bubble_sort(dataset2))
+    print("Merge Sort:", merge_sort(dataset2))
+
+    # Compare the results
+    print("Matching Results:", bubble_sort(dataset2) == merge_sort(dataset2))
 
     # ===============================
     # TODO (Student): EDGE CASES
@@ -111,6 +183,34 @@ def main():
     print("\n=== EDGE CASE TESTS ===")
     print("TODO: Demonstrate and explain edge cases.")
 
+    # Edge Case 1
+    print("Edge Case 1")
+    empty_list = []
+
+    # Both return an empty list
+    print("Empty List:", empty_list)
+    print("Bubble Sort:", bubble_sort(empty_list))
+    print("Merge Sort:", merge_sort(empty_list))
+
+
+    # Edge Case 2
+    print("\nEdge Case 2")
+    duplicates = [5,3,5,2,3]
+
+    # Both sort and keep duplicate values
+    print("Empty List:", duplicates)
+    print("Bubble Sort:", bubble_sort(duplicates))
+    print("Merge Sort:", merge_sort(duplicates))
+
+    print("\n=== REAL-WORLD SCENARIO ===")
+
+    # Create a list of Car prices
+    car_prices = [20000, 30000, 40000, 50000, 60000]
+
+    # Sort car prices from lowest to highest
+    print("Original Prices:", car_prices)
+    print("Bubble Sort:", bubble_sort(car_prices))
+    print("Merge Sort:", merge_sort(car_prices))
 
 
 
